@@ -3,7 +3,7 @@
 `pzproc` 将跨平台子进程与进程树管控能力收口为单一 Rust 底座，采用 **「一核三壳」** 结构：
 
 - **`crates/pzproc-core`**：核心 Rust 库，提供：
-  - **Windows**：Win32 Job Object（`KILL_ON_JOB_CLOSE`）+ `CREATE_NEW_PROCESS_GROUP` + `NORMAL_PRIORITY_CLASS` + `CTRL_BREAK_EVENT` 优雅中断 + `TerminateJobObject` 原子清扫整棵进程树；
+  - **Windows（兼容 Windows 7 SP1 x64 及以上）**：Win32 Job Object（`KILL_ON_JOB_CLOSE`）+ `CREATE_NEW_PROCESS_GROUP` + `NORMAL_PRIORITY_CLASS` + `CTRL_BREAK_EVENT` 优雅中断 + `TerminateJobObject` 原子清扫整棵进程树；`pzproc-cli` 与 `pzproc-py` 在 `x86_64-pc-windows-msvc` 下默认链接 MIT 协议的 `YY-Thunks v1.2.3`（`third-party/yy-thunks/x64/YY_Thunks_for_Win7.obj`），并将 PE 子系统最低版本锁定为 `6.01`，消除现代 Rust `std` 引入的 Win8+/Win10+ 导入符号（如 `ProcessPrng`、`WaitOnAddress`、`GetSystemTimePreciseAsFileTime`）。
   - **Linux / Unix**：独立进程组（`setpgid`）+ `PR_SET_PDEATHSIG(SIGKILL)` + `SIGINT`/`SIGTERM` → `killpg(SIGKILL)`；
   - 总超时、无输出静默超时、`cleanup_tree_on_exit` 残留孙进程清扫、`CancelHandle`（支持优雅取消 `cancel()` 与立即强杀 `force_kill()`）、UTF-8/GB18030 智能解码流式输出。
 - **`crates/pzproc-cli`**：独立 CLI（支持 `--ndjson` 结构化事件流），便于 Node.js / Shell / 运维脚本调用。

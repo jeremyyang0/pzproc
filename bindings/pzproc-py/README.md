@@ -1,6 +1,11 @@
 # `pzproc` Python SDK (`PyO3 abi3-py38`)
 
-基于 Rust [`pzproc-core`](../../crates/pzproc-core) 构建的跨平台受控进程树管理 SDK。一份 `cp38-abi3` wheel 可直接兼容 Python 3.8 ~ 3.13+，零 `pywin32` / `psutil` 依赖，供 `markrunner` 等 Python 框架直接复用。
+基于 Rust [`pzproc-core`](../../crates/pzproc-core) 构建的跨平台受控进程树管理 SDK。一份 `cp38-abi3` wheel 可直接兼容 Python 3.8 ~ 3.14+，零 `pywin32` / `psutil` 依赖，供 `markrunner` 等 Python 框架直接复用。
+
+## 平台兼容性
+
+- **Windows x64**：支持 **Windows 7 SP1 x64 及以上**（`x86_64-pc-windows-msvc` 构建阶段通过 `build.rs` 自动链接 `third-party/yy-thunks/x64/YY_Thunks_for_Win7.obj` 并设置 `/SUBSYSTEM:WINDOWS,6.01`，PE 导入表无任何 Win8+/Win10+ 专属 API）。
+- **Linux x86_64**：支持 **manylinux2014（glibc ≥ 2.17）** 及以上（CentOS 7 / Ubuntu 18.04+ / Debian 9+ / Alpine glibc 等）。
 
 ## 构建 Wheel
 
