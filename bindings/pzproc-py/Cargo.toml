@@ -1,0 +1,15 @@
+[package]
+name = "pzproc-py"
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+description = "PyO3 (abi3-py38) Python bindings for pzproc-core."
+
+[lib]
+name = "_pzproc"
+crate-type = ["cdylib"]
+
+[dependencies]
+pyo3 = { version = "0.23", features = ["abi3-py38"] }
+pzproc-core = { path = "../../crates/pzproc-core" }
+tokio = { version = "1.44", features = ["rt-multi-thread", "sync", "time"] }

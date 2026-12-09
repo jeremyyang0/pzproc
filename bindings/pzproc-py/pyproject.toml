@@ -1,0 +1,15 @@
+[build-system]
+requires = ["maturin>=1.7,<2.0"]
+build-backend = "maturin"
+
+[project]
+name = "pzproc"
+version = "0.1.0"
+description = "Python SDK for pzproc-core (cross-platform process-tree supervision)."
+readme = "README.md"
+requires-python = ">=3.8"
+
+[tool.maturin]
+python-source = "python"
+module-name = "pzproc._pzproc"
+features = ["pyo3/extension-module", "pyo3/abi3-py38"]

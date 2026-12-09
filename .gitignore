@@ -1,0 +1,13 @@
+/target/
+bindings/pzproc-py/target/
+bindings/pzproc-py/dist/
+**/__pycache__/
+*.py[cod]
+*.whl
+*.pyd
+*.so
+*.dll
+.venv/
+.pytest_cache/
+.DS_Store
+Thumbs.db
